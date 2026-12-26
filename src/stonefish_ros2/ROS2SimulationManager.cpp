@@ -30,6 +30,7 @@
 #include "stonefish_ros2/ROS2ActuatorPluginInterface.h"
 #include "stonefish_ros2/ROS2CommPluginInterface.h"
 
+#include "rclcpp/version.h"
 #include "stonefish_ros2/msg/thruster_state.hpp"
 #include "stonefish_ros2/msg/debug_physics.hpp"
 #include "sensor_msgs/msg/joint_state.hpp"
@@ -171,7 +172,11 @@ void ROS2SimulationManager::BuildScenario()
     bool success = parser.Parse(scenarioPath_);
 
     // Save log
+#if RCLCPP_VERSION_GTE(29, 0, 0)
+    std::string logPath = rclcpp::get_log_directory().string() + "/stonefish_ros2_parser.log";
+#else
     std::string logPath = rclcpp::get_logging_directory().string() + "/stonefish_ros2_parser.log";
+#endif
     bool success2 = parser.SaveLog(logPath);
 
     if(!success)
